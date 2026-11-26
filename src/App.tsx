@@ -401,7 +401,7 @@ export default function WeddingInvitation() {
               onEnded={() => setIsOpened(true)}
               onError={(e) => { console.error("Video error:", e); setIsOpened(true); }}
             >
-              <source src="/Couple_changes_in_video_db6a6b79.mp4" type="video/mp4" />
+              <source src={encodeURI("/Dancers_perform_during_wedding_c…_6d96794b (online-video-cutter.com).mp4")} type="video/mp4" />
             </video>
 
             {!hasStarted && (
@@ -677,24 +677,21 @@ export default function WeddingInvitation() {
                     initial={{ opacity: 0, scale: 0.9 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
-                    className="w-40 h-40 md:w-56 md:h-56 rounded-full overflow-hidden border-[6px] border-[#d4af37]/20 shadow-[0_0_20px_rgba(212,175,55,0.15)] mx-auto mt-4 mb-8"
+                    className="relative z-20 mx-auto mt-4 flex justify-center"
                   >
+                    <div
+                      className="pointer-events-none absolute left-1/2 bottom-6 -translate-x-1/2 w-[260px] h-[260px] md:w-[340px] md:h-[340px] rounded-full bg-[radial-gradient(circle,rgba(216,180,95,0.45)_0%,rgba(216,180,95,0.12)_55%,transparent_72%)]"
+                      aria-hidden="true"
+                    />
                     <img
-                      src="/Gemini_Generated_Image_16oydy16oydy16oy.jpg"
-                      alt="Couple Cartoon"
-                      className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700"
+                      src="/Traditional_Wedding_Couple_Portrait-removebg-preview.png"
+                      alt={`${INVITATION.couple.bride} සහ ${INVITATION.couple.groom}`}
+                      className="relative h-72 md:h-96 w-auto object-contain [mask-image:linear-gradient(to_bottom,black_82%,transparent)]"
                     />
                   </motion.div>
 
-                  <div className="relative w-full max-w-[600px] mx-auto rounded-[160px_160px_28px_28px] p-[1.5px] bg-gradient-to-b from-[#e7cf8c] via-[#b98a2f] to-[#8c6420] shadow-[0_40px_80px_-40px_rgba(120,86,30,0.6)]">
-                    <div
-                      className="absolute left-1/2 -top-6 z-10 -translate-x-1/2 grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-[#e7cf8c] via-[#b98a2f] to-[#8c6420] shadow-[0_8px_20px_-6px_rgba(120,86,30,0.7)] ring-4 ring-[#fcf8ee]"
-                      aria-hidden="true"
-                    >
-                      <Sparkles className="h-5 w-5 text-[#fdf8ec]" />
-                    </div>
-
-                    <div className="relative rounded-[158px_158px_26.5px_26.5px] bg-[#fcf8ee]/95 px-6 pt-16 pb-10 md:px-14 md:pt-20 md:pb-12 flex flex-col items-center leading-relaxed text-[0.95rem] md:text-lg">
+                  <div className="relative z-10 w-full max-w-[600px] mx-auto -mt-24 md:-mt-32 rounded-[160px_160px_28px_28px] p-[1.5px] bg-gradient-to-b from-[#e7cf8c] via-[#b98a2f] to-[#8c6420] shadow-[0_40px_80px_-40px_rgba(120,86,30,0.6)]">
+                    <div className="relative rounded-[158px_158px_26.5px_26.5px] bg-[#fcf8ee]/95 px-6 pt-36 pb-10 md:px-14 md:pt-48 md:pb-12 flex flex-col items-center leading-relaxed text-[0.95rem] md:text-lg">
                       <div className="pointer-events-none absolute inset-2.5 rounded-[148px_148px_20px_20px] border border-[#b98a2f]/25" aria-hidden="true" />
                       <div className="pointer-events-none absolute bottom-5 left-5 h-7 w-7 border-b border-l border-[#b98a2f]/50 rounded-bl-lg" aria-hidden="true" />
                       <div className="pointer-events-none absolute bottom-5 right-5 h-7 w-7 border-b border-r border-[#b98a2f]/50 rounded-br-lg" aria-hidden="true" />
