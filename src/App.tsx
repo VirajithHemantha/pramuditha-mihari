@@ -401,7 +401,7 @@ export default function WeddingInvitation() {
               onEnded={() => setIsOpened(true)}
               onError={(e) => { console.error("Video error:", e); setIsOpened(true); }}
             >
-              <source src="/Traditional_dancers_opening_wedd…_202608202002.mp4" type="video/mp4" />
+              <source src="/Couple_changes_in_video_db6a6b79.mp4" type="video/mp4" />
             </video>
 
             {!hasStarted && (
