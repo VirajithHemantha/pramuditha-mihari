@@ -1,20 +1,26 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, MapPin, Calendar, Clock, ChevronDown, Send, Heart } from "lucide-react";
+import { Sparkles, MapPin, Calendar, Clock, ChevronDown, Send, Heart, X } from "lucide-react";
 import { PREFIXES, decodeGuest, guestGreeting } from "./guestLink";
 
 const INVITATION = {
   couple: {
-    bride: "පියුමි",
-    groom: "ආදිත්‍ය",
-    brideFull: "පියුමි සන්දීපනී",
-    groomFull: "ආදිත්‍ය ඉඳුවර",
+    bride: "නිපුනි",
+    groom: "දනුක",
+    brideFull: "නිපුනි සෙව්වන්දි",
+    groomFull: "දනුක මධුෂාන්",
+  },
+  family: {
+    brideFather: "ඩබ්.එම්. සුනිල් පෙරේරා මහතා සහ",
+    brideMother: "කේ.ඒ. දීපිකා කුමාරි මහත්මියගේ ආදරණීය දියණිය",
+    groomFather: "එච්.ජී. රංජිත් ජයසිංහ මහතා සහ",
+    groomMother: "එස්.එම්. දමයන්ති මල්කාන්ති මහත්මියගේ ආදරණීය පුත්",
   },
   date: {
-    displayNumeric: "27 . 01 . 2027",
-    displayLong: "වර්ෂ 2027 ක් වූ ජනවාරි මස 27 වන දින",
-    countdownTarget: "2027-01-27T09:32:00+05:30",
-    countdownCaption: "2027 ජනවාරි 27 බදාදා",
+    displayNumeric: "20 . 11 . 2027",
+    displayLong: "වර්ෂ 2027 ක් වූ නොවැම්බර් මස 20 වන දින",
+    countdownTarget: "2027-11-20T09:32:00+05:30",
+    countdownCaption: "2027 නොවැම්බර් 20 සෙනසුරාදා",
   },
   time: {
     ceremonyStart: "පෙ.ව. 9:32",
@@ -505,67 +511,138 @@ export default function WeddingInvitation() {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               onClick={() => setIsOpened(false)}
-              className="fixed top-6 right-6 z-50 bg-white/80 backdrop-blur-md p-3 rounded-full shadow-lg text-[#c5a059] hover:bg-emerald-50 transition-colors"
+              aria-label="වසා දමන්න"
+              title="වසා දමන්න"
+              className="fixed top-6 right-6 z-50 grid h-10 w-10 place-items-center bg-white/85 backdrop-blur-md rounded-full shadow-lg border border-[#b98a2f]/30 text-[#8c6420] hover:bg-[#b98a2f] hover:text-white transition-colors"
             >
-              <div className="flex flex-col items-center">
-                <div className="text-[11px] tracking-widest font-bold">වසා දමන්න</div>
-              </div>
+              <X className="h-5 w-5" />
             </motion.button>
 
-            <section className="w-full relative flex items-start justify-center overflow-hidden bg-transparent min-h-[100dvh] md:min-h-[85vh] pt-20 md:pt-32">
+            <section className="w-full relative flex items-center justify-center overflow-hidden min-h-[100dvh] px-6 pt-28 md:pt-24 pb-[42vw] md:pb-[230px] bg-[radial-gradient(ellipse_at_top,#fffaf0_0%,#f6ead2_55%,#ead7b0_100%)]">
+              {/* Soft glow behind the names */}
               <div
-                className="absolute inset-0 bg-center bg-cover"
-                style={{ backgroundImage: `url("/ChatGPT%20Image%20Jun%208,%202026,%2002_43_56%20AM.png")` }}
+                className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[620px] max-w-[140vw] rounded-full bg-[#fffdf7] blur-3xl opacity-80"
                 aria-hidden="true"
               />
 
-              <div className="relative z-10 w-full max-w-5xl px-6 text-center mt-12 md:mt-0">
+              {/* Fine gold dot texture */}
+              <div
+                className="pointer-events-none absolute inset-0 opacity-[0.18]"
+                style={{
+                  backgroundImage: "radial-gradient(#b98a2f 0.8px, transparent 0.8px)",
+                  backgroundSize: "22px 22px",
+                }}
+                aria-hidden="true"
+              />
 
+              {/* Thin gold page border */}
+              <div className="pointer-events-none absolute inset-3 md:inset-6 border border-[#b98a2f]/35" aria-hidden="true" />
+              <div className="pointer-events-none absolute inset-[18px] md:inset-[30px] border border-[#b98a2f]/15" aria-hidden="true" />
+
+              {/* Elephant procession along the bottom */}
+              <motion.img
+                src="/hero-procession.webp"
+                alt=""
+                aria-hidden="true"
+                draggable={false}
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6, duration: 1.2 }}
+                className="pointer-events-none select-none absolute bottom-0 left-1/2 -translate-x-1/2 z-0 w-[115vw] md:w-[760px] drop-shadow-[0_-6px_16px_rgba(120,86,30,0.25)]"
+              />
+
+              {/* Twinkling sparkles */}
+              {[
+                "left-[14%] top-[22%]",
+                "right-[16%] top-[30%]",
+                "left-[20%] bottom-[24%]",
+                "right-[12%] bottom-[30%]",
+                "left-1/2 top-[11%]",
+              ].map((position, i) => (
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.15, duration: 0.8 }}
-                  className="mt-10"
+                  key={position}
+                  animate={{ opacity: [0.2, 0.9, 0.2], scale: [0.8, 1.1, 0.8] }}
+                  transition={{ duration: 3, repeat: Infinity, delay: i * 0.6, ease: "easeInOut" }}
+                  className={`pointer-events-none absolute ${position}`}
+                  aria-hidden="true"
                 >
-                  <h1 className="text-6xl sm:text-7xl md:text-8xl text-[#c5a059] italic leading-none drop-shadow-[0_0_15px_rgba(255,255,255,0.9)]">
-                    {INVITATION.couple.bride}
-                  </h1>
-
-                  <div className="mt-6 flex items-center justify-center gap-5">
-                    <div className="h-px w-14 bg-white/40" />
-                    <span className="text-4xl md:text-5xl text-[#c5a059] drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] font-bold">සහ</span>
-                    <div className="h-px w-14 bg-white/40" />
-                  </div>
-
-                  <h1 className="mt-6 text-6xl sm:text-7xl md:text-8xl text-[#c5a059] italic leading-none drop-shadow-[0_0_15px_rgba(255,255,255,0.9)]">
-                    {INVITATION.couple.groom}
-                  </h1>
+                  <Sparkles className="h-4 w-4 text-[#c9a24c]" />
                 </motion.div>
+              ))}
 
-                <motion.div
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.35, duration: 0.8 }}
-                  className="mt-4 md:mt-12"
-                >
-                  <p className="mt-1 md:mt-5 text-[#93763f] text-sm md:text-base tracking-[0.15em] font-medium leading-loose max-w-2xl mx-auto">
-                    අපගේ ජීවිතයේ අමතක නොවන සුබ මොහොත ඔබ සමඟ බෙදා ගැනීමට කැමැත්තෙමු!
-                  </p>
-                </motion.div>
+              {/* Ceremonial shields at the top border, tucked behind the arch's sides */}
+              <div className="pointer-events-none absolute inset-x-6 top-[18px] md:top-[30px] z-0 flex justify-center" aria-hidden="true">
+                <div className="relative w-full max-w-[440px]">
+                  {["left-0 -translate-x-[38%]", "right-0 translate-x-[38%] -scale-x-100"].map((position, i) => (
+                    <motion.img
+                      key={position}
+                      src="/hero-shields.webp"
+                      alt=""
+                      draggable={false}
+                      initial={{ opacity: 0, scale: 0.85 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: 0.3 + i * 0.15, duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+                      className={`select-none absolute top-0 w-[72%] max-w-[330px] drop-shadow-[0_14px_24px_rgba(120,86,30,0.35)] ${position}`}
+                    />
+                  ))}
+                </div>
               </div>
 
+              {/* Arch frame with names */}
               <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 0.9 }}
-                transition={{ delay: 1.1, duration: 1 }}
-                className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2"
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+                className="relative z-10 w-full max-w-[440px]"
               >
-                <div className="w-px h-14 bg-gradient-to-b from-[#c5a059]/30 to-transparent rounded-full overflow-hidden">
-                  <motion.div
-                    animate={{ y: [-56, 56] }}
-                    transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-                    className="w-full h-1/2 bg-[#d4af37]/45"
-                  />
+                <div className="relative rounded-t-full border border-[#b98a2f]/60 p-2.5 md:p-3">
+                  <div className="rounded-t-full border border-[#b98a2f]/30 bg-[#fffcf5] px-6 pt-20 pb-12 md:pt-16 md:pb-10 text-center shadow-[0_40px_80px_-50px_rgba(120,86,30,0.6)]">
+                    <span className="label-latin block text-[0.62rem] uppercase tracking-[0.4em] text-[#b98a2f]">
+                      The Wedding Of
+                    </span>
+
+                    <motion.h1
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.3, duration: 0.9 }}
+                      className="mt-6 text-6xl sm:text-7xl font-bold leading-[1.15] bg-gradient-to-b from-[#d8b45f] via-[#b98a2f] to-[#8c6420] bg-clip-text text-transparent"
+                    >
+                      {INVITATION.couple.bride}
+                    </motion.h1>
+
+                    <div className="my-3 flex items-center justify-center gap-4" aria-hidden="true">
+                      <div className="h-px w-12 bg-gradient-to-r from-transparent to-[#b98a2f]" />
+                      <Heart className="h-4 w-4 text-[#b98a2f] fill-[#b98a2f]" />
+                      <div className="h-px w-12 bg-gradient-to-l from-transparent to-[#b98a2f]" />
+                    </div>
+
+                    <motion.h1
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.5, duration: 0.9 }}
+                      className="text-6xl sm:text-7xl font-bold leading-[1.15] bg-gradient-to-b from-[#d8b45f] via-[#b98a2f] to-[#8c6420] bg-clip-text text-transparent"
+                    >
+                      {INVITATION.couple.groom}
+                    </motion.h1>
+
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.8, duration: 0.9 }}
+                      className="mt-8 flex flex-col items-center"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="h-px w-8 bg-[#b98a2f]/50" />
+                        <span className="countdown-number text-lg md:text-xl tracking-[0.25em] text-[#8c6420]">
+                          {INVITATION.date.displayNumeric}
+                        </span>
+                        <div className="h-px w-8 bg-[#b98a2f]/50" />
+                      </div>
+                      <p className="mt-5 max-w-[30ch] text-sm md:text-base leading-relaxed text-[#8a7a60]">
+                        අපගේ ජීවිතයේ අමතක නොවන සුබ මොහොත ඔබ සමඟ බෙදා ගැනීමට කැමැත්තෙමු!
+                      </p>
+                    </motion.div>
+                  </div>
                 </div>
               </motion.div>
             </section>
@@ -636,12 +713,12 @@ export default function WeddingInvitation() {
 
                         <div key="bride" className="mt-8 flex flex-col items-center">
                           <p className="text-[#6b5a40]">
-                            බී.ඒ. බාලසූරිය මහතා සහ
+                            {INVITATION.family.brideFather}
                             <br />
-                            එස්.ඒ. චම්පිකා මල්කාන්ති මහත්මියගේ ආදරණීය දියණිය
+                            {INVITATION.family.brideMother}
                           </p>
                           <h3 className="mt-3 text-[2rem] md:text-[2.6rem] font-bold leading-tight bg-gradient-to-b from-[#d8b45f] via-[#b98a2f] to-[#8c6420] bg-clip-text text-transparent">
-                            පියුමි සන්දීපනී
+                            {INVITATION.couple.brideFull}
                           </h3>
                         </div>,
 
@@ -655,12 +732,12 @@ export default function WeddingInvitation() {
 
                         <div key="groom" className="flex flex-col items-center">
                           <p className="text-[#6b5a40]">
-                            කේ.ඩබ්. නේරංජ මහතා සහ
+                            {INVITATION.family.groomFather}
                             <br />
-                            එච්.කේ.කේ. චමරි මධුවන්ති මහත්මියගේ ආදරණීය පුත්
+                            {INVITATION.family.groomMother}
                           </p>
                           <h3 className="mt-3 text-[2rem] md:text-[2.6rem] font-bold leading-tight bg-gradient-to-b from-[#d8b45f] via-[#b98a2f] to-[#8c6420] bg-clip-text text-transparent">
-                            ආදිත්‍ය ඉඳුවර
+                            {INVITATION.couple.groomFull}
                           </h3>
                           <p className="mt-3 text-lg italic tracking-[0.3em] text-[#8a7a60]">සමඟ</p>
                         </div>,
