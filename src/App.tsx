@@ -58,7 +58,7 @@ const preImagePath = (fileName: string) => `/pre/${fileName.replaceAll(" ", "%20
 const PRE_IMAGES = [
   { src: preImagePath("WhatsApp Image 2026-11-27 at 19.13.34 (1).jpeg"), frame: "aspect-[4/5]" },
   { src: preImagePath("WhatsApp Image 2026-11-27 at 19.10.17.jpeg"), frame: "aspect-[4/5]" },
-  { src: preImagePath("WhatsApp Image 2026-11-27 at 19.13.34.jpeg"), frame: "aspect-[4/3] sm:col-span-2" },
+  { src: preImagePath("WhatsApp Image 2026-11-27 at 19.13.34.jpeg"), frame: "aspect-[4/3] col-span-2" },
 ];
 
 function FloatingPetals() {
@@ -235,7 +235,7 @@ function Gallery() {
         </div>
       </motion.div>
 
-      <div className="mx-auto grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
+      <div className="mx-auto grid max-w-md grid-cols-2 gap-3 md:gap-4">
         {PRE_IMAGES.map((image, i) => (
           <motion.button
             key={image.src}
