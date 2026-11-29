@@ -1,41 +1,47 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { createPortal } from "react-dom";
 import { Sparkles, MapPin, Calendar, Clock, ChevronDown, Send, Heart, X } from "lucide-react";
 import { PREFIXES, decodeGuest, guestGreeting } from "./guestLink";
 
 const INVITATION = {
   couple: {
-    bride: "නිපුනි",
-    groom: "දනුක",
-    brideFull: "නිපුනි සෙව්වන්දි",
-    groomFull: "දනුක මධුෂාන්",
+    bride: "මිහාරි",
+    groom: "ප්‍රමුදිත",
+    brideFull: "මිහාරි කල්පනී",
+    groomFull: "ප්‍රමුදිත චමෝද්‍ය",
   },
   family: {
-    brideFather: "ඩබ්.එම්. සුනිල් පෙරේරා මහතා සහ",
-    brideMother: "කේ.ඒ. දීපිකා කුමාරි මහත්මියගේ ආදරණීය දියණිය",
-    groomFather: "එච්.ජී. රංජිත් ජයසිංහ මහතා සහ",
-    groomMother: "එස්.එම්. දමයන්ති මල්කාන්ති මහත්මියගේ ආදරණීය පුත්",
+    brideFather: "පී.වී. සුනිල් ලක්ෂ්මන් මහතා සහ",
+    brideMother: "ඩබ්.ඒ. රේණුකා මහත්මියගේ ආදරණීය දියණිය",
+    groomFather: "බී.කේ. කරුණාරත්න මහතා සහ",
+    groomMother: "ඒ.ජී. ටෙනිලා මහත්මියගේ ආදරණීය පුත්",
   },
   date: {
-    displayNumeric: "20 . 11 . 2027",
-    displayLong: "වර්ෂ 2027 ක් වූ නොවැම්බර් මස 20 වන දින",
-    countdownTarget: "2027-11-20T09:32:00+05:30",
-    countdownCaption: "2027 නොවැම්බර් 20 සෙනසුරාදා",
+    displayNumeric: "08 . 05 . 2027",
+    displayLong: "වර්ෂ 2027 ක් වූ මැයි මස 08 වන දින",
+    countdownTarget: "2027-05-08T08:40:00+05:30",
+    countdownCaption: "2027 මැයි 08 සෙනසුරාදා",
   },
   time: {
-    ceremonyStart: "පෙ.ව. 9:32",
-    ceremonyEnd: "ප.ව. 3:30",
-    registration: "පෙ.ව. 11:00",
-    welcome: "පෙ.ව. 9:00",
+    ceremonyStart: "පෙ.ව. 8:40",
   },
+  timeline: [
+    { time: "පූ.භා. 08.50", event: "උත්සව ශාලාවට පැමිණීම." },
+    { time: "පූ.භා. 10.38", event: "ජයම්පතීන් මංගල පෝරුමස්ථකාරූඪ වී අෂ්ටක කියා සියලු චාරිත්‍ර සිදුකිරීම." },
+    { time: "පූ.භා. 11.10", event: "ජයම්පතීන් මංගල පෝරුවෙන් බැසීම (ඉන්පසු පහන් දල්වා වස්දොස් ඇරීම මැනවී)." },
+    { time: "පූ.භා. 11.36", event: "ජයම්පතීන් විවාහ ලියාපදිංචිය සිදුකිරීම." },
+    { time: "අ.භා. 12.24 හෝ 12.36", event: "මංගල කෑම මේසය ඉඳුල් කිරීම." },
+    { time: "අ.භා. 04.08", event: "ජයම්පතීන් මංගල ගමන සඳහා පිටත්වීම." },
+  ],
   venue: {
-    name: "Cinnamon Grand",
-    city: "Colombo",
-    nameSinhala: "සිනමන් ග්‍රෑන්ඩ්",
-    addressSinhala: "අංක 77, ගාලු පාර, කොළඹ 03.",
-    image: "/Gemini_Generated_Image_vhxsegvhxsegvhxs.jpg",
-    mapQuery: "Cinnamon Grand, 77 Galle Road, Colombo 03",
-    googleMapsLink: "https://www.google.com/maps/search/?api=1&query=Cinnamon+Grand+Colombo",
+    name: "Hotel Grand Palace",
+    city: "Hikkaduwa",
+    nameSinhala: "හොටෙල් ග්‍රෑන්ඩ් පැලස්",
+    addressSinhala: "බද්දේගම පාර, පතන, හික්කඩුව 80240.",
+    image: "/images%20(4).jpg",
+    mapQuery: "Hotel Grand Palace, Baddegama Road, Pathana, Hikkaduwa 80240",
+    googleMapsLink: "https://www.google.com/maps/search/?api=1&query=Hotel+Grand+Palace+Baddegama+Road+Hikkaduwa",
   },
 
 } as const;
@@ -50,14 +56,10 @@ const publicImagePath = (fileName: string) => `/images/${fileName.replaceAll(" "
 const preImagePath = (fileName: string) => `/pre/${fileName.replaceAll(" ", "%20")}`;
 
 const PRE_IMAGES = [
-  preImagePath("WhatsApp Image 2026-05-14 at 00.19.13.jpeg"),
-  preImagePath("WhatsApp Image 2026-05-14 at 00.19.34 (1).jpeg"),
-  preImagePath("WhatsApp Image 2026-05-14 at 00.19.34.jpeg"),
-  preImagePath("WhatsApp Image 2026-05-14 at 00.19.35.jpeg"),
-  preImagePath("WhatsApp Image 2026-05-14 at 00.20.09.jpeg"),
+  { src: preImagePath("WhatsApp Image 2026-11-27 at 19.13.34 (1).jpeg"), frame: "aspect-[4/5]" },
+  { src: preImagePath("WhatsApp Image 2026-11-27 at 19.10.17.jpeg"), frame: "aspect-[4/5]" },
+  { src: preImagePath("WhatsApp Image 2026-11-27 at 19.13.34.jpeg"), frame: "aspect-[4/3] sm:col-span-2" },
 ];
-
-const HERO_BACKGROUND_IMAGE = PRE_IMAGES[4];
 
 function FloatingPetals() {
   const [isLowPowerMode, setIsLowPowerMode] = useState(false);
@@ -200,61 +202,82 @@ function CountdownTimer() {
 
 
 function Gallery() {
-  const marqueeImages = [...PRE_IMAGES, ...PRE_IMAGES, ...PRE_IMAGES];
+  const [openImage, setOpenImage] = useState<string | null>(null);
+  const alt = `${INVITATION.couple.bride} සහ ${INVITATION.couple.groom}`;
+
+  useEffect(() => {
+    if (!openImage) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenImage(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [openImage]);
 
   return (
-    <section className="relative py-14 md:py-40 bg-transparent overflow-hidden">
-      <div className="w-full relative z-10 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="space-y-6 mb-10 md:mb-16 px-6"
-        >
-          <div className="flex flex-col items-center gap-4">
-            <span className="text-[#93763f] font-bold tracking-[0.8em] text-sm md:text-base opacity-40 uppercase">
-              Captured Moments
-            </span>
-            <div className="h-px w-16 bg-[#e7cf8c]/30" />
-          </div>
-          <h2 className="text-5xl md:text-8xl bg-gradient-to-r from-[#d4af37] via-[#c5a059] to-[#d4af37] bg-clip-text text-transparent italic leading-none">
-            සුන්දර මතක
-          </h2>
-          <p className="text-[#c5a059]/70 text-sm md:text-base tracking-[0.3em] font-medium max-w-2xl mx-auto pt-2 leading-loose">
-            අපගේ ආදර කතාවේ සුන්දරතම මොහොතක් ඔබ සමඟ බෙදා ගැනීමට අප සතුටින් බලා සිටිමු.
-          </p>
-        </motion.div>
-
-        <div className="relative flex overflow-x-hidden w-full py-4 mask-gradient">
-          <motion.div
-            className="flex gap-6 md:gap-10 pr-6 md:pr-10 shrink-0"
-            animate={{
-              x: [0, "-33.33%"],
-            }}
-            transition={{
-              ease: "linear",
-              duration: 25,
-              repeat: Infinity,
-            }}
-          >
-            {marqueeImages.map((img, i) => (
-              <div
-                key={`${img}-${i}`}
-                className="relative w-[280px] h-[380px] md:w-[350px] md:h-[480px] shrink-0 overflow-hidden rounded-[2.5rem] shadow-[0_20px_50px_-15px_rgba(45,90,39,0.15)] group"
-              >
-                <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-700 z-10" />
-                <img
-                  src={img}
-                  alt=""
-                  className="w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-105"
-                  loading="lazy"
-                />
-                <div className="absolute inset-4 rounded-[2rem] z-20 pointer-events-none group-hover:inset-6 transition-all duration-700" />
-              </div>
-            ))}
-          </motion.div>
+    <section id="gallery" className="relative bg-[#fbf5e6] px-6 py-12 md:py-20 text-center">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="mb-10 md:mb-14"
+      >
+        <span className="mb-2 label-latin block text-[0.66rem] uppercase tracking-[0.34em] text-[#b98a2f]">
+          Gallery
+        </span>
+        <h2 className="leading-tight font-bold text-[#8c6420] text-[clamp(1.7rem,4.2vw,2.6rem)]">
+          සුන්දර මතක
+        </h2>
+        <div className="mt-4 flex items-center justify-center gap-3" aria-hidden="true">
+          <div className="h-px w-12 bg-gradient-to-r from-transparent to-[#b98a2f]" />
+          <div className="w-2 h-2 rotate-45 bg-gradient-to-b from-[#d8b45f] to-[#8c6420]" />
+          <div className="h-px w-12 bg-gradient-to-l from-transparent to-[#b98a2f]" />
         </div>
+      </motion.div>
+
+      <div className="mx-auto grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
+        {PRE_IMAGES.map((image, i) => (
+          <motion.button
+            key={image.src}
+            type="button"
+            onClick={() => setOpenImage(image.src)}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.12, duration: 0.7 }}
+            className={`group rounded-[22px] p-[1.5px] bg-gradient-to-b from-[#e7cf8c] via-[#b98a2f] to-[#8c6420] shadow-[0_30px_60px_-35px_rgba(120,86,30,0.6)] ${image.frame}`}
+          >
+            <span className="block h-full w-full overflow-hidden rounded-[20.5px] bg-[#fcf8ee]">
+              <img
+                src={image.src}
+                alt={alt}
+                loading="lazy"
+                className="h-full w-full object-cover object-bottom transition-transform duration-700 group-hover:scale-105"
+              />
+            </span>
+          </motion.button>
+        ))}
       </div>
+
+      {openImage &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            onClick={() => setOpenImage(null)}
+            className="fixed inset-0 z-[200] flex items-center justify-center bg-black/90 p-4"
+          >
+            <img src={openImage} alt={alt} className="max-h-full max-w-full rounded-xl object-contain" />
+            <button
+              type="button"
+              aria-label="Close"
+              className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/15 text-white"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>,
+          document.body,
+        )}
     </section>
   );
 }
@@ -677,7 +700,7 @@ export default function WeddingInvitation() {
                     initial={{ opacity: 0, scale: 0.9 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
-                    className="relative z-20 mx-auto mt-4 flex justify-center"
+                    className="relative z-0 mx-auto mt-4 flex justify-center"
                   >
                     <div
                       className="pointer-events-none absolute left-1/2 bottom-6 -translate-x-1/2 w-[260px] h-[260px] md:w-[340px] md:h-[340px] rounded-full bg-[radial-gradient(circle,rgba(216,180,95,0.45)_0%,rgba(216,180,95,0.12)_55%,transparent_72%)]"
@@ -686,12 +709,12 @@ export default function WeddingInvitation() {
                     <img
                       src="/Traditional_Wedding_Couple_Portrait-removebg-preview.png"
                       alt={`${INVITATION.couple.bride} සහ ${INVITATION.couple.groom}`}
-                      className="relative h-72 md:h-96 w-auto object-contain [mask-image:linear-gradient(to_bottom,black_82%,transparent)]"
+                      className="relative h-72 md:h-96 w-auto object-contain"
                     />
                   </motion.div>
 
                   <div className="relative z-10 w-full max-w-[600px] mx-auto -mt-24 md:-mt-32 rounded-[160px_160px_28px_28px] p-[1.5px] bg-gradient-to-b from-[#e7cf8c] via-[#b98a2f] to-[#8c6420] shadow-[0_40px_80px_-40px_rgba(120,86,30,0.6)]">
-                    <div className="relative rounded-[158px_158px_26.5px_26.5px] bg-[#fcf8ee]/95 px-6 pt-36 pb-10 md:px-14 md:pt-48 md:pb-12 flex flex-col items-center leading-relaxed text-[0.95rem] md:text-lg">
+                    <div className="relative rounded-[158px_158px_26.5px_26.5px] bg-[#fcf8ee] px-6 pt-16 pb-10 md:px-14 md:pt-20 md:pb-12 flex flex-col items-center leading-relaxed text-[0.95rem] md:text-lg">
                       <div className="pointer-events-none absolute inset-2.5 rounded-[148px_148px_20px_20px] border border-[#b98a2f]/25" aria-hidden="true" />
                       <div className="pointer-events-none absolute bottom-5 left-5 h-7 w-7 border-b border-l border-[#b98a2f]/50 rounded-bl-lg" aria-hidden="true" />
                       <div className="pointer-events-none absolute bottom-5 right-5 h-7 w-7 border-b border-r border-[#b98a2f]/50 rounded-br-lg" aria-hidden="true" />
@@ -798,7 +821,7 @@ export default function WeddingInvitation() {
                             icon: Clock,
                             latin: "Time",
                             label: "වේලාව",
-                            value: `පෝරුව චාරිත්‍ර ${INVITATION.time.ceremonyStart}ට`,
+                            value: `${INVITATION.time.ceremonyStart}ට`,
                           },
                           {
                             icon: MapPin,
@@ -852,6 +875,32 @@ export default function WeddingInvitation() {
                     </div>
                   </motion.div>
                 </div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.9 }}
+                  className="relative z-20 w-full max-w-[560px] rounded-[28px] p-[1.5px] bg-gradient-to-b from-[#e7cf8c] via-[#b98a2f] to-[#8c6420] shadow-[0_40px_80px_-40px_rgba(120,86,30,0.6)]"
+                >
+                  <div className="relative rounded-[26.5px] bg-[#fcf8ee] px-6 py-10 md:px-12 md:py-12">
+                    <span className="label-latin block text-[0.66rem] uppercase tracking-[0.34em] text-[#b98a2f]">
+                      Timeline
+                    </span>
+                    <h2 className="mt-2 font-bold text-[#8c6420] text-[clamp(1.5rem,4vw,2.1rem)]">
+                      මංගල වේලා සටහන
+                    </h2>
+                    <ol className="mt-8 ml-2 border-l border-[#b98a2f]/40 text-left">
+                      {INVITATION.timeline.map((item) => (
+                        <li key={item.time} className="relative pb-6 pl-6 last:pb-0">
+                          <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rotate-45 bg-[#b98a2f]" aria-hidden="true" />
+                          <p className="font-bold text-[#8c6420]">{item.time}</p>
+                          <p className="mt-1 text-[0.95rem] leading-relaxed text-[#6b5a40]">{item.event}</p>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                </motion.div>
               </div>
             </section>
 
@@ -892,6 +941,8 @@ export default function WeddingInvitation() {
                 </p>
               </motion.div>
             </section>
+
+            <Gallery />
 
             <section
               id="venue"
