@@ -50,7 +50,7 @@ const MAX_RSVP_GUESTS = 10;
 
 const backgroundMusic = "/ssstik.io_1787238853044.mp3";
 const googleScriptUrl =
-  "https://script.google.com/macros/s/AKfycbyFKvYH0cioVJ33qlPhQ6F0S4MA5eDrXaKoq1cIs1Dym7Wrqkwt4SYAs16uqV7vHlcLgw/exec";
+  "https://script.google.com/macros/s/AKfycbwGW_sUueZh7qQduznGRWBDIvpVtqbn9E24Jpcod3c76QwWFmVBfIRYCQYGmiNyiU9m/exec";
 
 const publicImagePath = (fileName: string) => `/images/${fileName.replaceAll(" ", "%20")}`;
 const preImagePath = (fileName: string) => `/pre/${fileName.replaceAll(" ", "%20")}`;
@@ -295,8 +295,11 @@ export default function WeddingInvitation() {
     ? guestGreeting(decodedGuest.name, decodedGuest.prefix)
     : searchParams.get("to");
 
+  // Pre-fill the RSVP name from the personal guest link (?g= or ?to=).
+  const invitedName = decodedGuest?.name ?? searchParams.get("to") ?? "";
+
   const [rsvpForm, setRsvpForm] = useState({
-    name: "",
+    name: invitedName,
     attending: true,
     guestCount: 1,
     message: "",
@@ -319,6 +322,12 @@ export default function WeddingInvitation() {
 
     if (!response.ok) {
       throw new Error("b,a,Su id¾:l fkdùh");
+    }
+
+    // Apps Script answers HTTP 200 even when saving fails, so check the body too.
+    const result: { ok?: boolean; error?: string } = await response.json();
+    if (!result.ok) {
+      throw new Error(result.error ?? "RSVP was not saved");
     }
   };
 
@@ -343,7 +352,7 @@ export default function WeddingInvitation() {
       });
 
       setRsvpStatus("success");
-      setRsvpForm({ name: "", attending: true, guestCount: 1, message: "" });
+      setRsvpForm({ name: invitedName, attending: true, guestCount: 1, message: "" });
     } catch {
       setRsvpStatus("error");
     }
